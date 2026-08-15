@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">The Architecture of a Perfect Croissant — La Maison Pâtisserie Journal</title>
+  <meta name="description" id="page-description" content="Chef Isabelle Moreau explains the science of laminated dough — why temperature is everything and how 144 honeycomb layers are created in a perfect croissant.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dark-mode.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  <style>
+    .hero--article {
+      min-height: clamp(380px, 54vh, 640px);
+      height: auto !important;
+      padding-top: calc(var(--nav-height) + clamp(1.5rem, 4vw, 3rem));
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .hero--article .hero__title {
+      font-size: clamp(1.9rem, 6vw, 3.8rem);
+      line-height: var(--lh-tight);
+      word-break: break-word;
+      max-width: 100% !important;
+    }
+    .article-meta-bar {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.75rem, 2.5vw, 1.5rem);
+      flex-wrap: wrap;
+      margin-top: var(--space-6);
+    }
+    .article-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .article-sidebar {
+      position: sticky;
+      top: calc(var(--nav-height) + 2rem);
+      width: 100%;
+    }
+    .sidebar-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-card);
+      box-sizing: border-box;
+    }
+    .sidebar-card__title {
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semi);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 1rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .share-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+    .share-btn {
+      padding: .4rem .9rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--color-border-strong);
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semi);
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      background: transparent;
+      transition: all .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .share-btn:hover {
+      background: var(--caramel);
+      border-color: var(--caramel);
+      color: var(--porcelain);
+    }
+    .author-bio-wrap {
+      display: flex;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .author-bio-avatar {
+      width: clamp(110px, 20vw, 160px);
+      height: clamp(110px, 20vw, 160px);
+      border-radius: 9999px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 4px solid var(--color-border);
+      box-shadow: var(--shadow-lg);
+    }
+    .grid--3 > .card {
+      display: flex;
+      flex-direction: column;
+    }
+    .grid--3 > .card .card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: clamp(1.1rem, 3vw, 1.5rem);
+    }
+    .grid--3 > .card .card__excerpt {
+      flex: 1;
+    }
+    .grid--3 > .card .card__meta {
+      margin-top: auto;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    /* ===== Responsive Breakpoints ===== */
+    @media (max-width: 1024px) {
+      .article-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .article-sidebar {
+        position: static;
+        max-width: 720px;
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .author-bio-wrap {
+        flex-direction: column;
+        text-align: center;
+      }
+      .author-bio-avatar {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .article-meta-bar {
+        gap: .5rem .85rem;
+        margin-top: var(--space-4);
+      }
+      .sidebar-card {
+        padding: 1.25rem 1rem;
+        border-radius: var(--radius-xl);
+      }
+      .share-btn {
+        padding: .35rem .75rem;
+        font-size: .75rem;
+      }
+      .author-bio-avatar {
+        width: 100px;
+        height: 100px;
+        border-width: 3px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero--article {
+        min-height: 360px;
+      }
+      .article-meta-bar {
+        font-size: var(--text-xs);
+      }
+      .sidebar-card {
+        padding: 1rem .85rem;
+      }
+      .share-btns {
+        gap: .4rem;
+      }
+      .share-btn {
+        padding: .3rem .65rem;
+        font-size: .7rem;
+      }
+      .author-bio-avatar {
+        width: 90px;
+        height: 90px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .hero--article {
+        min-height: 340px;
+      }
+      .article-meta-bar {
+        gap: .4rem .6rem;
+      }
+      .sidebar-card {
+        padding: .85rem .7rem;
+      }
+      .share-btn {
+        padding: .25rem .55rem;
+        font-size: .68rem;
+      }
+      .author-bio-avatar {
+        width: 80px;
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="page-loader" class="page-loader"><span class="loader-logo">La Maison</span><div class="loader-bar"></div></div>
+<div id="scroll-progress"></div>
+
+<header id="navbar" class="navbar navbar--transparent" role="banner">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="La Maison Pâtisserie Home">
+        <img src="assets/logo.svg" class="navbar__logo-icon" alt="" aria-hidden="true" width="46" height="46">
+        <span class="navbar__logo-text">
+          <span class="navbar__logo-main">La Maison</span>
+          <span class="navbar__logo-sub">Pâtisserie · Paris</span>
+        </span>
+      </a>
+      <nav role="navigation" aria-label="Main navigation">
+        <ul class="navbar__nav">
+          <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+          <li class="navbar__item"><a href="home2.html" class="navbar__link">Home 2</a></li>
+          <li class="navbar__item"><a href="about.html" class="navbar__link">About</a></li>
+          <li class="navbar__item"><a href="services.html" class="navbar__link">Courses</a></li>
+          <li class="navbar__item"><a href="blog.html" class="navbar__link active">Journal</a></li>
+          <li class="navbar__item"><a href="contact.html" class="navbar__link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__controls">
+        <button id="theme-toggle" class="navbar__control-btn" aria-label="Toggle dark mode"><span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+        <button id="rtl-toggle" class="navbar__control-btn" aria-label="Toggle text direction">RTL</button>
+        <a href="contact.html" class="btn btn--primary btn--sm">Enrol Now</a>
+      </div>
+      <button id="hamburger" class="navbar__hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav id="mobile-nav" class="navbar__mobile" aria-label="Mobile navigation">
+  <a href="index.html" class="navbar__mobile-link">Home</a>
+  <a href="home2.html" class="navbar__mobile-link">Home 2</a>
+  <a href="about.html" class="navbar__mobile-link">About</a>
+  <a href="services.html" class="navbar__mobile-link">Courses</a>
+  <a href="blog.html" class="navbar__mobile-link">Journal</a>
+  <a href="contact.html" class="navbar__mobile-link">Contact</a>
+  <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+    <a href="contact.html" class="btn btn--primary">Enrol Now</a>
+  </div>
+</nav>
+
+<main id="main-content">
+
+<!-- SECTION 1: ARTICLE HERO -->
+<section class="hero hero--short hero--article" aria-label="Article hero image">
+  <div class="hero__bg">
+    <img id="post-hero-img" src="https://images.unsplash.com/photo-1709837167684-47d7ccf0ed89?w=1920&q=85&auto=format&fit=crop" alt="Close-up of perfect laminated croissant layers on marble">
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content container">
+    <div style="max-width:800px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="breadcrumb__sep">›</span><a href="blog.html">Journal</a><span class="breadcrumb__sep">›</span><span id="post-category">Technique</span></nav>
+      <p class="hero__eyebrow" id="post-eyebrow" data-reveal="fade-up">Field Notes</p>
+      <h1 class="hero__title" id="post-title" style="max-width:22ch;" data-reveal="fade-up" data-delay="100">
+        The Architecture of a Perfect Croissant: Layers, Butter, and Time
+      </h1>
+      <div class="article-meta-bar" data-reveal="fade-up" data-delay="200">
+        <div style="display:flex;align-items:center;gap:.75rem;">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=60&q=80&auto=format&fit=crop&face" alt="Chef Isabelle" style="width:44px;height:44px;border-radius:9999px;object-fit:cover;border:2px solid rgba(255,253,248,.3);flex-shrink:0;">
+          <div>
+            <p style="font-weight:var(--fw-semi);font-size:var(--text-sm);color:var(--porcelain);">Chef Isabelle Moreau</p>
+            <p style="font-size:var(--text-xs);color:rgba(255,253,248,.55);">Head Pâtissière</p>
+          </div>
+        </div>
+        <span style="color:rgba(255,253,248,.4);">·</span>
+        <span id="post-date" style="font-size:var(--text-xs);color:rgba(255,253,248,.55);">July 18, 2025</span>
+        <span style="color:rgba(255,253,248,.4);">·</span>
+        <span id="post-readtime" style="font-size:var(--text-xs);color:rgba(255,253,248,.55);">12 min read</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: FULL ARTICLE BODY -->
+<section class="section" aria-label="Article content">
+  <div class="container">
+    <div class="article-layout">
+      <!-- Article -->
+      <article class="article-body" id="post-body" data-reveal="fade-up">
+        <p>There are few things in the baker's repertoire as technically demanding — or as deeply satisfying — as the croissant. It is not simply a shaped and enriched bread. It is a study in architecture: alternating layers of yeast-leavened dough and cold butter, engineered through repetition and patience into a pastry that shatters like glass at first contact and releases a wave of warm, sweet, buttery vapour.</p>
+
+        <p>I learned to make croissants at Ladurée, under a chef who did not allow students to touch the dough for the first month. We only watched. Only observed his hands — how they pressed the butter block, how they felt for firmness, how they guided the sheeter at exactly the same angle each time. He was teaching us to see before we could feel. That lesson has never left me.</p>
+
+        <blockquote>"The croissant is not a recipe. It is a relationship between the baker, the butter, and the temperature of the room."</blockquote>
+
+        <h2>The Mathematics of Lamination</h2>
+
+        <p>A traditional French croissant uses a process called lamination — specifically, the double turn (or "book fold") method that creates 27 layers of butter and dough after three consecutive folds. But the mathematics is more beautiful than it first appears. After proofing, baking, and the expansion of steam, a single croissant can contain 144 distinct honeycomb layers of aerated dough — each separated by a near-invisible stratum of butter that acts as both barrier and flavour.</p>
+
+        <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=1200&q=80&auto=format&fit=crop" alt="Overhead view of croissants arranged on parchment paper with flour dusting" loading="lazy">
+
+        <h2>Why Temperature is Everything</h2>
+
+        <p>The single most common error in home lamination is working with butter that is either too hard (which shatters into chunks rather than staying as a pliable sheet) or too soft (which smears into the dough, collapsing the layers before they're formed). The sweet spot for lamination butter — known as a <em>beurrage</em> — is between 15°C and 17°C. At this temperature, the butter should behave like clay: malleable enough to bend without breaking, firm enough to hold its sheet.</p>
+
+        <p>This is why so many professional bakers work in cold kitchens and rest their dough in blast chillers between folds. Temperature is not an afterthought — it is the material itself.</p>
+
+        <h2>The Détrempe: Building the Foundation</h2>
+
+        <p>Before butter is even introduced, the dough — called a <em>détrempe</em> — must be properly developed. Unlike a bread dough, where full gluten development is desired, a croissant détrempe should be lightly developed: mixed just until the flour is hydrated and a smooth, extensible dough forms. Over-kneading creates excessive gluten tension that resists the sheeter, tears easily, and produces a tough crumb. Under-kneading leaves the dough fragile and prone to rupture during lamination.</p>
+
+        <p>The ideal détrempe should pass the windowpane test with a thin but not translucent membrane — like a sheet of frosted glass rather than a clear window.</p>
+
+        <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=1200&q=80&auto=format&fit=crop" alt="Hands gently shaping croissant triangles on marble surface" loading="lazy">
+
+        <h2>Proofing: The Final Variable</h2>
+
+        <p>Once shaped, croissants must proof at precisely 26–28°C — warm enough to activate the yeast, cool enough that the butter doesn't melt and rupture the layers. This is typically 2–3 hours. You'll know they're ready when the croissants jiggle — truly jiggle, like set jelly — when the tray is moved. The layers should be clearly visible from the side. At this point, a careful egg wash (yolk-heavy, applied with a feather-light touch) and a hot oven — 185°C with steam for the first five minutes — will produce that iconic amber shell.</p>
+
+        <p>No recipe can fully substitute for the repetition of making croissants dozens, then hundreds of times. Each bake teaches you something the words cannot convey. But understanding the science gives you a framework — a structure on which to hang your observations and build your intuition.</p>
+
+        <p>At La Maison, we spend two full weeks on laminated doughs in our Advanced programme, and students never tire of the ritual. The dough goes into the fridge one last time, and when it comes out — ready — there is a quiet ceremony to the unfolding that never loses its wonder.</p>
+
+        <!-- Tags -->
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--color-border);">
+          <p style="font-size:var(--text-xs);font-weight:var(--fw-semi);letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:1rem;">Filed Under</p>
+          <div class="share-btns">
+            <span class="share-btn">Croissants</span>
+            <span class="share-btn">Lamination</span>
+            <span class="share-btn">Technique</span>
+            <span class="share-btn">Viennoiserie</span>
+            <span class="share-btn">Advanced</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="article-sidebar" aria-label="Article sidebar">
+        <!-- Author -->
+        <div class="sidebar-card">
+          <p class="sidebar-card__title">About the Author</p>
+          <div style="text-align:center;">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=200&q=80&auto=format&fit=crop&face" alt="Chef Isabelle Moreau" style="width:80px;height:80px;border-radius:9999px;object-fit:cover;margin:0 auto 1rem;border:3px solid var(--color-border);">
+            <h3 style="font-family:var(--font-display);font-size:var(--text-xl);font-style:italic;margin-bottom:.25rem;color:var(--color-text-primary);">Isabelle Moreau</h3>
+            <p style="font-size:var(--text-xs);color:var(--caramel);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">Head Pâtissière · MOF 2014</p>
+            <p style="font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.7;">Trained at Le Cordon Bleu and Ladurée. Founder of La Maison. 18 years shaping Paris's pastry landscape.</p>
+          </div>
+        </div>
+
+        <!-- Share -->
+        <div class="sidebar-card">
+          <p class="sidebar-card__title">Share this Article</p>
+          <div class="share-btns">
+            <button class="share-btn" onclick="window.LMP?.showToast('Link copied!', 'success')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Link</button>
+            <button class="share-btn">𝕏 Twitter</button>
+            <button class="share-btn">in LinkedIn</button>
+            <button class="share-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Pinterest</button>
+          </div>
+        </div>
+
+        <!-- Related Articles -->
+        <div class="sidebar-card">
+          <p class="sidebar-card__title">Related Articles</p>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <a href="blog-details.html?post=viennoiserie" style="display:flex;gap:.75rem;text-decoration:none;color:inherit;">
+              <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=100&q=70&auto=format&fit=crop" alt="Croissant lamination" style="width:56px;height:56px;border-radius:var(--radius-md);object-fit:cover;flex-shrink:0;">
+              <div>
+                <p style="font-size:var(--text-sm);font-weight:var(--fw-medium);color:var(--color-text-primary);line-height:1.4;margin-bottom:.25rem;">Viennoiserie: A Complete Guide</p>
+                <p style="font-size:var(--text-xs);color:var(--caramel);">Technique</p>
+              </div>
+            </a>
+            <a href="blog-details.html" style="display:flex;gap:.75rem;text-decoration:none;color:inherit;">
+              <img src="https://images.unsplash.com/photo-1481391243133-f96216dcb5d2?w=100&q=70&auto=format&fit=crop" alt="Brioche" style="width:56px;height:56px;border-radius:var(--radius-md);object-fit:cover;flex-shrink:0;">
+              <div>
+                <p style="font-size:var(--text-sm);font-weight:var(--fw-medium);color:var(--color-text-primary);line-height:1.4;margin-bottom:.25rem;">Brioche: Enriched Dough Decoded</p>
+                <p style="font-size:var(--text-xs);color:var(--caramel);">Recipes</p>
+              </div>
+            </a>
+            <a href="blog-details.html?post=sourdough-diaries" style="display:flex;gap:.75rem;text-decoration:none;color:inherit;">
+              <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=100&q=70&auto=format&fit=crop" alt="Sourdough" style="width:56px;height:56px;border-radius:var(--radius-md);object-fit:cover;flex-shrink:0;">
+              <div>
+                <p style="font-size:var(--text-sm);font-weight:var(--fw-medium);color:var(--color-text-primary);line-height:1.4;margin-bottom:.25rem;">The Sourdough Starter Bible</p>
+                <p style="font-size:var(--text-xs);color:var(--caramel);">Technique</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="sidebar-card" style="background:var(--cocoa);border-color:var(--cocoa);">
+          <p style="font-family:var(--font-display);font-size:var(--text-2xl);font-style:italic;color:var(--porcelain);margin-bottom:.75rem;">Learn this in person</p>
+          <p style="font-size:var(--text-sm);color:rgba(246,232,210,.65);line-height:1.7;margin-bottom:1.25rem;">Join our Croissant Masterclass — a two-day workshop with Chef Isabelle. Limited to 10 students.</p>
+          <a href="contact.html" class="btn btn--primary" style="width:100%;justify-content:center;">Book a Spot <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: AUTHOR BIO -->
+<section class="section section--alt" aria-label="Author bio">
+  <div class="container container--md">
+    <div class="author-bio-wrap" data-reveal="zoom-in">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=300&q=80&auto=format&fit=crop&face" alt="Chef Isabelle Moreau portrait" class="author-bio-avatar">
+      <div>
+        <p style="font-size:var(--text-xs);font-weight:var(--fw-semi);letter-spacing:.15em;text-transform:uppercase;color:var(--caramel);margin-bottom:.5rem;">Written by</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(1.85rem,4vw,3.5rem);font-style:italic;color:var(--color-text-primary);margin-bottom:.5rem;">Isabelle Moreau</h2>
+        <p style="font-size:var(--text-sm);color:var(--caramel);letter-spacing:.08em;margin-bottom:1rem;">Founder & Head Pâtissière · MOF 2014</p>
+        <p style="font-size:var(--text-base);color:var(--color-text-secondary);line-height:var(--lh-loose);max-width:56ch;margin-bottom:1.5rem;">Isabelle has been writing about the art of pâtisserie since 2011, sharing techniques, philosophy, and seasonal inspiration with the La Maison community. Her articles have been republished in Le Monde, Vogue Paris, and The Guardian.</p>
+        <a href="about.html#chefs" class="btn--ghost">View all articles by Isabelle</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: COMMENTS -->
+<section class="section" aria-labelledby="comments-heading">
+  <div class="container container--md">
+    <h2 id="comments-heading" style="font-family:var(--font-display);font-size:clamp(2rem,3vw,3rem);font-style:italic;margin-bottom:2rem;color:var(--color-text-primary);" data-reveal="fade-up">Reader Responses <span style="font-size:1.5rem;color:var(--color-text-muted);font-style:normal;">(8)</span></h2>
+
+    <div data-reveal="fade-up" data-delay="100">
+      <div class="comment-card">
+        <div class="comment-card__avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80&auto=format&fit=crop&face" alt="Sophie L." loading="lazy"></div>
+        <div>
+          <p class="comment-card__name">Sophie Laurent</p>
+          <p class="comment-card__date">July 19, 2025</p>
+          <p class="comment-card__text">This article finally helped me understand why my croissants kept compressing during lamination. The explanation about gluten tension was exactly what I needed. Thank you, Chef Isabelle!</p>
+        </div>
+      </div>
+      <div class="comment-card">
+        <div class="comment-card__avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop&face" alt="James W." loading="lazy"></div>
+        <div>
+          <p class="comment-card__name">James Whitmore</p>
+          <p class="comment-card__date">July 20, 2025</p>
+          <p class="comment-card__text">The temperature guidance alone is worth its weight in gold. I've been struggling with butter smearing for months — finally understand why. Will try again this weekend with the thermometer at the ready!</p>
+        </div>
+      </div>
+      <div class="comment-card">
+        <div class="comment-card__avatar"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80&auto=format&fit=crop&face" alt="Priya M." loading="lazy"></div>
+        <div>
+          <p class="comment-card__name">Priya Mehta</p>
+          <p class="comment-card__date">July 21, 2025</p>
+          <p class="comment-card__text">Beautiful writing as always, Chef. The image of the butter behaving "like clay" is something I'll carry into my kitchen forever. Please write more about viennoiserie!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comment Form -->
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--color-border);" data-reveal="fade-up">
+      <h3 style="font-family:var(--font-display);font-size:var(--text-3xl);font-style:italic;margin-bottom:2rem;color:var(--color-text-primary);">Leave a Comment</h3>
+      <form data-validate data-success="✓ Comment submitted! It will appear after review." aria-label="Leave a comment">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="comment-name">Full Name *</label>
+            <input type="text" id="comment-name" class="form-control" placeholder="Your name" required minlength="2">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="comment-email">Email Address *</label>
+            <input type="email" id="comment-email" class="form-control" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="comment-text">Your Comment *</label>
+          <textarea id="comment-text" class="form-control form-control--textarea" placeholder="Share your thoughts, questions, or experiences..." required minlength="20"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox" class="form-check-input" required>
+            <span class="form-check-label">I agree to the <a href="privacy-policy.html" style="color:var(--caramel);">Privacy Policy</a> and consent to my comment being published.</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary">Post Comment</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: CTA ENROL -->
+<section class="section section--dark text-center" aria-label="Course enrollment CTA">
+  <div class="container container--sm" data-reveal="fade-up">
+    <span class="section__eyebrow" style="color:var(--peach);">Turn Reading into Doing</span>
+    <h2 class="section__title" style="color:var(--porcelain);" data-reveal="fade-up" data-delay="100">Ready to Make Your First Croissant?</h2>
+    <p class="section__subtitle" style="color:rgba(255,253,248,.70); margin-bottom:2.5rem;" data-reveal="fade-up" data-delay="200">Join our Croissant Lamination Masterclass — a two-day weekend workshop with Chef Isabelle. All levels welcome.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" data-reveal="fade-up" data-delay="300">
+      <a href="contact.html" class="btn btn--primary btn--lg">Book Your Spot</a>
+      <a href="services.html" class="btn btn--secondary btn--lg">View All Workshops</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <span class="footer__logo">
+          <img src="assets/logo.svg" class="footer__logo-icon" alt="" aria-hidden="true" width="44" height="44">
+          <span class="footer__logo-text">La Maison</span>
+        </span>
+        <p class="footer__tagline">Pâtisserie · Academy · Paris</p>
+        <p class="footer__desc">A sanctuary for the art of fine baking, nestled in the heart of Paris's 8th arrondissement since 2009.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-link" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="Pinterest"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2.1 0-3l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.8 0 3.2-1.9 3.2-4.7 0-2.4-1.7-4.1-4.2-4.1-2.9 0-4.6 2.2-4.6 4.4 0 .9.3 1.8.8 2.3a.3.3 0 0 1 .1.3l-.3 1.1c0 .2-.1.2-.3.1-1.1-.5-1.8-2.2-1.8-3.5 0-2.9 2.1-5.5 6-5.5 3.1 0 5.6 2.2 5.6 5.2 0 3.1-2 5.6-4.7 5.6-.9 0-1.8-.5-2.1-1l-.6 2.1c-.2.8-.7 1.7-1.1 2.4A10 10 0 1 0 12 2z"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zM17.083 19.77h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__col-title">Learn</p>
+        <ul class="footer__links">
+          <li><a href="services.html#beginner" class="footer__link">Beginner Baking</a></li>
+          <li><a href="services.html#advanced" class="footer__link">Haute Pâtisserie</a></li>
+          <li><a href="services.html#professional" class="footer__link">Chef's Diploma</a></li>
+          <li><a href="services.html#workshops" class="footer__link">Weekend Workshops</a></li>
+          <li><a href="contact.html" class="footer__link">Gift Vouchers</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Studio</p>
+        <ul class="footer__links">
+          <li><a href="index.html" class="footer__link">Home</a></li>
+          <li><a href="home2.html" class="footer__link">Home 2</a></li>
+          <li><a href="about.html" class="footer__link">About</a></li>
+          <li><a href="services.html" class="footer__link">Courses</a></li>
+          <li><a href="blog.html" class="footer__link">Journal</a></li>
+          <li><a href="contact.html" class="footer__link">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Newsletter</p>
+        <p style="font-size:var(--text-sm); color:rgba(246,232,210,0.6); margin-bottom:1rem; line-height:1.7;">Weekly recipes and studio news, delivered to your inbox.</p>
+        <div class="footer__newsletter-form">
+          <input type="email" class="footer__newsletter-input" placeholder="your@email.com" aria-label="Newsletter email">
+          <button class="btn btn--primary btn--sm" style="width:100%;">Subscribe <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 La Maison Pâtisserie. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="privacy-policy.html" class="footer__bottom-link">Privacy Policy</a>
+        <a href="terms.html" class="footer__bottom-link">Terms & Conditions</a>
+        <a href="sitemap.html" class="footer__bottom-link">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<script src="js/app.js"></script>
+<script src="js/scroll-reveal.js"></script>
+<script src="js/form.js"></script>
+<script src="js/blog-posts.js"></script>
+<script>
+  (function () {
+    'use strict';
+
+    function getQueryParam(name) {
+      var params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function renderPost() {
+      var slug = getQueryParam('post');
+      var imgParam = getQueryParam('img');
+      var heroImg = document.getElementById('post-hero-img');
+
+      if (imgParam && heroImg) {
+        heroImg.src = decodeURIComponent(imgParam);
+      }
+
+      if (!slug) { return; }
+      var post = window.LM_getPost(slug);
+      if (!post) { return; }
+
+      if (heroImg && !imgParam) {
+        heroImg.src = post.image;
+        heroImg.alt = post.imageAlt || post.title;
+      }
+
+      var category = document.getElementById('post-category');
+      if (category) { category.textContent = post.category; }
+
+      var eyebrow = document.getElementById('post-eyebrow');
+      if (eyebrow) { eyebrow.textContent = post.eyebrow || post.category; }
+
+      var title = document.getElementById('post-title');
+      if (title) { title.textContent = post.title; }
+
+      var date = document.getElementById('post-date');
+      if (date) { date.textContent = post.date; }
+
+      var readTime = document.getElementById('post-readtime');
+      if (readTime) { readTime.textContent = post.readTime; }
+
+      var pageTitle = document.getElementById('page-title');
+      if (pageTitle) { pageTitle.textContent = post.title + ' — La Maison Pâtisserie Journal'; }
+
+      var pageDesc = document.getElementById('page-description');
+      if (pageDesc) { pageDesc.content = post.excerpt; }
+
+      var body = document.getElementById('post-body');
+      if (body) {
+        var tags = (post.tags || []).map(function (t) {
+          return '<span class="share-btn">' + t + '</span>';
+        }).join('');
+        body.innerHTML = post.content +
+          '<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--color-border);">' +
+          '<p style="font-size:var(--text-xs);font-weight:var(--fw-semi);letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:1rem;">Filed Under</p>' +
+          '<div class="share-btns">' + tags + '</div></div>';
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderPost);
+    } else {
+      renderPost();
+    }
+  })();
+</script>
+</body>
+</html>
