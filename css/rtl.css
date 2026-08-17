@@ -6,10 +6,8 @@
   text-align: right;
 }
 
-/* Navbar */
-[dir="rtl"] .navbar__inner { flex-direction: row-reverse; }
-[dir="rtl"] .navbar__nav   { flex-direction: row-reverse; }
-[dir="rtl"] .navbar__controls { flex-direction: row-reverse; }
+/* Navbar — flex rows already auto-reverse with dir="rtl";
+   adding row-reverse here would double-reverse and look unchanged. */
 [dir="rtl"] .navbar__mobile { transform: translateX(-100%); }
 [dir="rtl"] .navbar__mobile.open { transform: translateX(0); }
 

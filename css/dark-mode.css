@@ -31,7 +31,7 @@
 
 /* Pricing featured card */
 [data-theme="dark"] .pricing-card--featured {
-  background: var(--cocoa-dark);
+  background: var(--color-bg-card);
   border-color: var(--caramel);
 }
 
@@ -171,7 +171,6 @@
   border-color: var(--color-border);
 }
 
-[data-theme="dark"] .pricing-card--featured,
 [data-theme="dark"] .voucher-section,
 [data-theme="dark"] .cta-banner {
   background:
@@ -603,6 +602,11 @@ li,
 [data-theme="dark"] .info-card__tag--closed {
   background: rgba(240, 195, 152, 0.16);
   color: #FFD0A8;
+}
+
+[data-theme="dark"] .schedule-badge--open {
+  background: rgba(183, 195, 165, 0.18);
+  color: #D9E6C8;
 }
 
 [data-theme="dark"] .schedule-badge--soon {
