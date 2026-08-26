@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Maison Pâtisserie — Studio & Workshops</title>
+  <meta name="description" content="Experience La Maison Pâtisserie's studio workshops, gift vouchers, and gallery of exquisite pastry creations. An alternative homepage view celebrating the art of baking.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dark-mode.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  <style>
+    /* Home 2 specific */
+    .video-hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: rgba(246,232,210,.10);
+      border: 1px solid rgba(246,232,210,.22);
+      backdrop-filter: blur(12px);
+      border-radius: 9999px;
+      padding: .5rem 1.25rem;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--peach);
+      margin-bottom: 1.5rem;
+    }
+    .video-hero__badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 9999px;
+      background: var(--peach);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .workshop-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      background: var(--cocoa-dark);
+    }
+    .workshop-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .7s var(--ease-out);
+    }
+    .workshop-card:hover img { transform: scale(1.07); }
+    .workshop-card__info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.4rem 1.25rem;
+      background: linear-gradient(0deg, rgba(59,37,32,.96) 0%, rgba(59,37,32,.90) 40%, rgba(59,37,32,.72) 100%);
+      color: var(--porcelain);
+      text-shadow: 0 1px 12px rgba(23,18,15,0.55);
+    }
+    .workshop-card__tag {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--peach);
+      margin-bottom: .5rem;
+    }
+    .workshop-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.2;
+      color: var(--porcelain);
+      margin-bottom: .4rem;
+    }
+    .workshop-card__duration {
+      font-size: var(--text-xs);
+      color: rgba(255,253,248,.65);
+    }
+    .mosaic {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: .875rem;
+    }
+    .mosaic__item { border-radius: var(--radius-lg); overflow: hidden; }
+    .mosaic__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease-out); }
+    .mosaic__item:hover img { transform: scale(1.06); }
+    .mosaic__item--tall { grid-row: span 2; }
+    @media (max-width: 768px) {
+      .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+      .mosaic__item--tall { grid-row: span 1; }
+    }
+    @media (max-width: 480px) {
+      .mosaic { grid-template-columns: 1fr; }
+    }
+    .about-strip {
+      background: linear-gradient(135deg, var(--champagne) 0%, var(--cream) 100%);
+      border-radius: var(--radius-2xl);
+      padding: clamp(2.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .about-strip__icon {
+      font-size: 4rem;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .about-strip { flex-direction: column; text-align: center; }
+    }
+    .grid--3 > .card {
+      display: flex;
+      flex-direction: column;
+    }
+    .grid--3 > .card .card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .grid--3 > .card .card__excerpt { flex: 1; }
+    .grid--3 > .card .card__meta {
+      margin-top: auto;
+      justify-content: space-between;
+    }
+    /* ── Compact, uniform cards on tablets (fixes 768px layout) ── */
+    @media (max-width: 768px) {
+      .grid--3 { grid-template-columns: repeat(3, 1fr); gap: .875rem; }
+      .workshop-card { border-radius: var(--radius-lg); }
+      .workshop-card__info { padding: .85rem .75rem; }
+      .workshop-card__tag { font-size: .6rem; letter-spacing: .1em; margin-bottom: .2rem; }
+      .workshop-card__title { font-size: .95rem; margin-bottom: .2rem; }
+      .workshop-card__duration { font-size: .64rem; }
+      .card { border-radius: var(--radius-lg); }
+      .card__image { aspect-ratio: 16/10; }
+      .card__body { padding: .9rem .85rem 1rem; }
+      .card__tag { font-size: .6rem; margin-bottom: .35rem; }
+      .card__title { font-size: .98rem; margin-bottom: .35rem; }
+      .card__excerpt { font-size: .76rem; line-height: 1.5; margin-bottom: .7rem; }
+      .card__meta { gap: .5rem; padding-top: .65rem; font-size: .64rem; flex-wrap: wrap; }
+    }
+    @media (max-width: 560px) {
+      .grid--3 { grid-template-columns: 1fr; }
+      .workshop-card { aspect-ratio: 4/3; }
+      .workshop-card__info { padding: 1.1rem 1rem; }
+      .workshop-card__title { font-size: 1.15rem; }
+      .card__title { font-size: 1.1rem; }
+      .card__excerpt { font-size: .82rem; }
+    }
+  </style>
+</head>
+<body>
+<div id="page-loader" class="page-loader">
+  <span class="loader-logo">La Maison</span>
+  <div class="loader-bar"></div>
+</div>
+<div id="scroll-progress"></div>
+
+<header id="navbar" class="navbar navbar--transparent" role="banner">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="La Maison Pâtisserie Home">
+        <img src="assets/logo.svg" class="navbar__logo-icon" alt="" aria-hidden="true" width="46" height="46">
+        <span class="navbar__logo-text">
+          <span class="navbar__logo-main">La Maison</span>
+          <span class="navbar__logo-sub">Pâtisserie · Paris</span>
+        </span>
+      </a>
+      <nav role="navigation" aria-label="Main navigation">
+        <ul class="navbar__nav">
+          <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+          <li class="navbar__item"><a href="home2.html" class="navbar__link active">Home 2</a></li>
+          <li class="navbar__item"><a href="about.html" class="navbar__link">About</a></li>
+          <li class="navbar__item"><a href="services.html" class="navbar__link">Courses</a></li>
+          <li class="navbar__item"><a href="blog.html" class="navbar__link">Journal</a></li>
+          <li class="navbar__item"><a href="contact.html" class="navbar__link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__controls">
+        <button id="theme-toggle" class="navbar__control-btn" aria-label="Toggle dark mode"><span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+        <button id="rtl-toggle" class="navbar__control-btn" aria-label="Toggle text direction">RTL</button>
+        <a href="contact.html" class="btn btn--primary btn--sm">Enrol Now</a>
+      </div>
+      <button id="hamburger" class="navbar__hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav id="mobile-nav" class="navbar__mobile" aria-label="Mobile navigation">
+  <a href="index.html" class="navbar__mobile-link">Home</a>
+  <a href="home2.html" class="navbar__mobile-link active">Home 2</a>
+  <a href="about.html" class="navbar__mobile-link">About</a>
+  <a href="services.html" class="navbar__mobile-link">Courses</a>
+  <a href="blog.html" class="navbar__mobile-link">Journal</a>
+  <a href="contact.html" class="navbar__mobile-link">Contact</a>
+  <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+    <a href="contact.html" class="btn btn--primary">Enrol Now</a>
+  </div>
+</nav>
+
+<main id="main-content">
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 1: VIDEO-STYLE HERO (editorial)
+════════════════════════════════════════════════════ -->
+<section class="video-hero" aria-label="Studio hero">
+  <div class="video-hero__bg">
+    <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YmFrZXJ5JTIwcHJvZHVjdHN8ZW58MHx8MHx8fDA%3D" alt="Overhead shot of elegant pastry spread on a dark surface">
+  </div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <div style="max-width:760px; padding-block: clamp(4rem, 9vw, 7rem);">
+      <div class="video-hero__badge" data-reveal="fade-up">Now Enrolling · Autumn 2025</div>
+      <h1 class="hero__title" style="max-width:12ch;" data-reveal="fade-up" data-delay="100">
+        Where Flour<br>Becomes <em style="color:var(--peach);">Art</em>
+      </h1>
+      <p class="hero__sub" data-reveal="fade-up" data-delay="200">
+        La Maison Pâtisserie is Paris's most intimate luxury baking academy — a space where technique, creativity, and culture converge.
+      </p>
+      <div class="slider__actions" style="display:flex; gap:1rem; flex-wrap:wrap;" data-reveal="fade-up" data-delay="400">
+        <a href="services.html" class="btn btn--primary btn--lg">Discover Programmes</a>
+        <a href="about.html" class="btn btn--secondary btn--lg">Watch Our Story</a>
+      </div>
+      <div class="hero__scroll" data-reveal="fade-up" data-delay="600">Scroll to explore</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 2: ABOUT INTRO STRIP
+════════════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="about-intro-heading">
+  <div class="container">
+    <div class="about-strip" data-reveal="zoom-in">
+      <div class="about-strip__icon"><svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><path d="M6 17h12"/></svg></div>
+      <div>
+        <span class="section__eyebrow" style="justify-content:flex-start;">Our Philosophy</span>
+        <h2 id="about-intro-heading" style="font-family:var(--font-display); font-size:clamp(2rem,4vw,3.5rem); font-style:italic; margin-bottom:.75rem; color:var(--color-text-primary);">Excellence lives in every layer</h2>
+        <p style="font-size:var(--text-base); color:var(--color-text-secondary); line-height:var(--lh-loose); max-width:55ch; margin-bottom:1.5rem;">We believe that baking is more than a craft — it is a conversation between the baker and the ingredient, between tradition and invention. At La Maison, that conversation is deeply respectful, endlessly curious, and always delicious.</p>
+        <a href="about.html" class="btn--ghost">Read our story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 3: WORKSHOP TYPES (3-column editorial cards)
+════════════════════════════════════════════════════ -->
+<section class="section section--alt" aria-labelledby="workshops-heading">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow" data-reveal="fade-up">Immersive Experiences</span>
+      <h2 class="section__title" id="workshops-heading" data-reveal="fade-up" data-delay="100">Weekend Workshop Collection</h2>
+      <p class="section__subtitle" data-reveal="fade-up" data-delay="200">Single-day and two-day workshops for every passion. No prior experience required — just curiosity and an appetite for learning.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <div class="workshop-card" data-reveal="fade-up" data-delay="100">
+        <img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?w=600&q=80&auto=format&fit=crop" alt="Paris-Brest pastry workshop" loading="lazy">
+        <div class="workshop-card__info">
+          <p class="workshop-card__tag">Pastry Classics</p>
+          <h3 class="workshop-card__title">Paris-Brest & Tarte Tatin</h3>
+          <p class="workshop-card__duration">1 Day · 9am–5pm · €195</p>
+        </div>
+      </div>
+
+      <div class="workshop-card" data-reveal="fade-up" data-delay="200">
+        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&q=80&auto=format&fit=crop" alt="Croissant lamination workshop" loading="lazy">
+        <div class="workshop-card__info">
+          <p class="workshop-card__tag">Viennoiserie</p>
+          <h3 class="workshop-card__title">Croissant Lamination Masterclass</h3>
+          <p class="workshop-card__duration">2 Days · Weekend · €320</p>
+        </div>
+      </div>
+
+      <div class="workshop-card" data-reveal="fade-up" data-delay="300">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80&auto=format&fit=crop" alt="Layer cake decoration workshop" loading="lazy">
+        <div class="workshop-card__info">
+          <p class="workshop-card__tag">Cake Design</p>
+          <h3 class="workshop-card__title">Layer Cakes & Modern Decoration</h3>
+          <p class="workshop-card__duration">1 Day · 10am–6pm · €220</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:3rem;" data-reveal="fade-up">
+      <a href="services.html#workshops" class="btn btn--secondary-dark btn--lg">View All Workshops</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 4: GALLERY MOSAIC
+════════════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="gallery-home-heading">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow" data-reveal="fade-up">Studio Life</span>
+      <h2 class="section__title" id="gallery-home-heading" data-reveal="fade-up" data-delay="100">Moments from La Maison</h2>
+    </div>
+
+    <div class="mosaic" data-reveal="fade-up" data-delay="100">
+      <div class="mosaic__item mosaic__item--tall">
+        <img src="https://images.unsplash.com/photo-1583338917451-face2751d8d5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YmFrZXJ5JTIwcHJvZHVjdHN8ZW58MHx8MHx8fDA%3D" alt="Chef piping meringue roses" loading="lazy">
+      </div>
+      <div class="mosaic__item">
+        <img src="https://images.unsplash.com/photo-1613929231151-d7571591259e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8YmFrZXJ5JTIwcHJvZHVjdHN8ZW58MHx8MHx8fDA%3D" alt="Tray of fresh baked cinnamon rolls" loading="lazy">
+      </div>
+      <div class="mosaic__item">
+        <img src="https://images.unsplash.com/photo-1612539466296-4ecf1db303e3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGJha2VyeSUyMHByb2R1Y3RzfGVufDB8fDB8fHww" alt="Students learning pastry techniques in the studio" loading="lazy">
+      </div>
+      <div class="mosaic__item">
+        <img src="https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=500&q=80&auto=format&fit=crop" alt="Chocolate ganache being poured over cake" loading="lazy">
+      </div>
+      <div class="mosaic__item">
+        <img src="https://plus.unsplash.com/premium_photo-1661266841331-e2169199de65?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjl8fGJha2VyeSUyMHByb2R1Y3RzfGVufDB8fDB8fHww" alt="Assorted French macarons in pastel colors" loading="lazy">
+      </div>
+    </div>
+
+    <div class="text-center" style="margin-top:2rem;" data-reveal="fade-up">
+      <a href="about.html#gallery" class="btn--ghost">View full gallery</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 5: GIFT VOUCHER
+════════════════════════════════════════════════════ -->
+<section class="section section--alt" aria-label="Gift vouchers">
+  <div class="container container--md">
+    <div class="voucher-card" data-reveal="zoom-in">
+      <div style="position:relative; z-index:1;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; margin-bottom:1rem;"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+        <h2 style="font-family:var(--font-display); font-size:clamp(2.5rem,5vw,4rem); font-style:italic; color:var(--porcelain); margin-bottom:1rem; line-height:1.1;">The Perfect Gift</h2>
+        <p style="font-size:var(--text-lg); color:rgba(246,232,210,.75); max-width:50ch; margin:0 auto 2rem; line-height:1.8;">Give the gift of artisan baking. La Maison gift vouchers are available in any denomination — redeemable across all courses and workshops.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn--primary btn--lg">Purchase a Voucher</a>
+          <a href="contact.html" class="btn btn--secondary btn--lg">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 6: BLOG PREVIEW
+════════════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="blog-preview-heading">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow" data-reveal="fade-up">From the Journal</span>
+      <h2 class="section__title" id="blog-preview-heading" data-reveal="fade-up" data-delay="100">Stories from the Studio</h2>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card" data-reveal="fade-up" data-delay="100">
+        <div class="card__image img-zoom">
+          <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80&auto=format&fit=crop" alt="Laminated dough cross-section showing butter layers" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="card__tag">Technique</span>
+          <h3 class="card__title"><a href="blog-details.html?post=laminated-dough">The Science of Laminated Dough</a></h3>
+          <p class="card__excerpt">Understanding gluten development, butter temperature, and fold sequences that produce those impossibly flaky layers in a perfect croissant.</p>
+          <div class="card__meta">
+            <span class="card__meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> June 12, 2025</span>
+            <span class="card__meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 8 min read</span>
+          <a class="card__read" href="blog-details.html?post=laminated-dough">Read</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-reveal="fade-up" data-delay="200">
+        <div class="card__image img-zoom">
+          <img src="https://images.unsplash.com/photo-1607478900766-efe13248b125?w=600&q=80&auto=format&fit=crop" alt="Seasonal ingredients: figs, raspberries, and herbs" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="card__tag">Seasonal</span>
+          <h3 class="card__title"><a href="blog-details.html?post=autumn-fruits">Autumn Fruits in the Pastry Kitchen</a></h3>
+          <p class="card__excerpt">From quince jellies to chestnut mille-feuille, discover how La Maison embraces the harvest season with warmth and sophistication.</p>
+          <div class="card__meta">
+            <span class="card__meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> May 28, 2025</span>
+            <span class="card__meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 6 min read</span>
+          <a class="card__read" href="blog-details.html?post=autumn-fruits">Read</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-reveal="fade-up" data-delay="300">
+        <div class="card__image img-zoom">
+          <img src="https://images.unsplash.com/photo-1694067609280-5837ebf9e64f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzJ8fGJha2VyeSUyMHByb2R1Y3RzfGVufDB8fDB8fHww" alt="Hand shaping artisan bread loaf" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="card__tag">Craft</span>
+          <h3 class="card__title"><a href="blog-details.html?post=sourdough-diaries">A Week with Chef Éric: The Sourdough Diaries</a></h3>
+          <p class="card__excerpt">Following our master bread instructor through the meditative ritual of feeding, folding, and baking the perfect loaf of levain.</p>
+          <div class="card__meta">
+            <span class="card__meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> May 10, 2025</span>
+            <span class="card__meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 10 min read</span>
+          <a class="card__read" href="blog-details.html?post=sourdough-diaries">Read</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="text-center" style="margin-top:3rem;" data-reveal="fade-up">
+      <a href="blog.html" class="btn btn--secondary-dark">Visit the Journal <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a href="index.html" class="footer__logo" aria-label="La Maison Pâtisserie Home">
+          <img src="assets/logo.svg" class="footer__logo-icon" alt="" aria-hidden="true" width="44" height="44">
+          <span class="footer__logo-text">La Maison</span>
+        </a>
+        <p class="footer__tagline">Pâtisserie · Academy · Paris</p>
+        <p class="footer__desc">A sanctuary for the art of fine baking, nestled in the heart of Paris's 8th arrondissement since 2009.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-link" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="Pinterest"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2.1 0-3l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.8 0 3.2-1.9 3.2-4.7 0-2.4-1.7-4.1-4.2-4.1-2.9 0-4.6 2.2-4.6 4.4 0 .9.3 1.8.8 2.3a.3.3 0 0 1 .1.3l-.3 1.1c0 .2-.1.2-.3.1-1.1-.5-1.8-2.2-1.8-3.5 0-2.9 2.1-5.5 6-5.5 3.1 0 5.6 2.2 5.6 5.2 0 3.1-2 5.6-4.7 5.6-.9 0-1.8-.5-2.1-1l-.6 2.1c-.2.8-.7 1.7-1.1 2.4A10 10 0 1 0 12 2z"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zM17.083 19.77h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__col-title">Learn</p>
+        <ul class="footer__links">
+          <li><a href="services.html#beginner" class="footer__link">Beginner Baking</a></li>
+          <li><a href="services.html#advanced" class="footer__link">Haute Pâtisserie</a></li>
+          <li><a href="services.html#professional" class="footer__link">Chef's Diploma</a></li>
+          <li><a href="services.html#workshops" class="footer__link">Weekend Workshops</a></li>
+          <li><a href="contact.html" class="footer__link">Gift Vouchers</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Studio</p>
+        <ul class="footer__links">
+          <li><a href="index.html" class="footer__link">Home</a></li>
+          <li><a href="home2.html" class="footer__link">Home 2</a></li>
+          <li><a href="about.html" class="footer__link">About</a></li>
+          <li><a href="services.html" class="footer__link">Courses</a></li>
+          <li><a href="blog.html" class="footer__link">Journal</a></li>
+          <li><a href="contact.html" class="footer__link">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Newsletter</p>
+        <p style="font-size:var(--text-sm); color:rgba(246,232,210,0.6); margin-bottom:1rem; line-height:1.7;">Weekly recipes and studio news, delivered to your inbox.</p>
+        <div class="footer__newsletter-form">
+          <input type="email" class="footer__newsletter-input" placeholder="your@email.com" aria-label="Newsletter email">
+          <button class="btn btn--primary btn--sm" style="width:100%;">Subscribe <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 La Maison Pâtisserie. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="privacy-policy.html" class="footer__bottom-link">Privacy Policy</a>
+        <a href="terms.html" class="footer__bottom-link">Terms & Conditions</a>
+        <a href="sitemap.html" class="footer__bottom-link">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<script src="js/app.js"></script>
+<script src="js/scroll-reveal.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>

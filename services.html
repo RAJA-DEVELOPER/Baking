@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baking Courses & Workshops — La Maison Pâtisserie</title>
+  <meta name="description" content="Explore La Maison Pâtisserie's full range of baking and pastry courses: Beginner Essentials, Advanced Haute Pâtisserie, Chef's Diploma, and Weekend Workshops. Class schedules, pricing, and FAQ.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dark-mode.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  <style>
+    .makes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .makes-item {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: var(--color-bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      transition: all .3s var(--ease-out);
+    }
+    .makes-item:hover {
+      border-color: var(--caramel);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .makes-item__emoji { font-size: 2.5rem; margin-bottom: .75rem; display: block; }
+    .makes-item__name  { font-size: var(--text-sm); font-weight: var(--fw-medium); color: var(--color-text-primary); }
+    .course-detail-block {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: clamp(2rem,4vw,3.5rem);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1.4fr);
+      gap: clamp(1.5rem,3vw,2.5rem);
+      align-items: center;
+    }
+    .course-detail-block__img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .course-detail-block__img img { width:100%; height:100%; object-fit:cover; }
+    .course-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .course-card .card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .course-card .card__excerpt { flex: 1; }
+    .course-card__details {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .6rem;
+      margin-top: auto;
+    }
+    .course-card__detail { gap: .5rem; }
+    .course-card__price { margin-left: 0; align-self: flex-start; }
+    .pricing-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .pricing-card__features { flex: 1; }
+    .pricing-card .btn { margin-top: auto; }
+    @media (max-width: 1024px) {
+      .course-detail-block { grid-template-columns: 1fr; }
+      .course-detail-block__img { margin-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+<div id="page-loader" class="page-loader"><span class="loader-logo">La Maison</span><div class="loader-bar"></div></div>
+<div id="scroll-progress"></div>
+
+<header id="navbar" class="navbar navbar--transparent" role="banner">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="La Maison Pâtisserie Home">
+        <img src="assets/logo.svg" class="navbar__logo-icon" alt="" aria-hidden="true" width="46" height="46">
+        <span class="navbar__logo-text">
+          <span class="navbar__logo-main">La Maison</span>
+          <span class="navbar__logo-sub">Pâtisserie · Paris</span>
+        </span>
+      </a>
+      <nav role="navigation" aria-label="Main navigation">
+        <ul class="navbar__nav">
+          <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+          <li class="navbar__item"><a href="home2.html" class="navbar__link">Home 2</a></li>
+          <li class="navbar__item"><a href="about.html" class="navbar__link">About</a></li>
+          <li class="navbar__item"><a href="services.html" class="navbar__link active">Courses</a></li>
+          <li class="navbar__item"><a href="blog.html" class="navbar__link">Journal</a></li>
+          <li class="navbar__item"><a href="contact.html" class="navbar__link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__controls">
+        <button id="theme-toggle" class="navbar__control-btn" aria-label="Toggle dark mode"><span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+        <button id="rtl-toggle" class="navbar__control-btn" aria-label="Toggle text direction">RTL</button>
+        <a href="contact.html" class="btn btn--primary btn--sm">Enrol Now</a>
+      </div>
+      <button id="hamburger" class="navbar__hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav id="mobile-nav" class="navbar__mobile" aria-label="Mobile navigation">
+  <a href="index.html" class="navbar__mobile-link">Home</a>
+  <a href="home2.html" class="navbar__mobile-link">Home 2</a>
+  <a href="about.html" class="navbar__mobile-link">About</a>
+  <a href="services.html" class="navbar__mobile-link">Courses</a>
+  <a href="blog.html" class="navbar__mobile-link">Journal</a>
+  <a href="contact.html" class="navbar__mobile-link">Contact</a>
+  <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+    <a href="contact.html" class="btn btn--primary">Enrol Now</a>
+  </div>
+</nav>
+
+<main id="main-content">
+
+<!-- SECTION 1: HERO -->
+<section class="hero hero--short" aria-label="Courses hero">
+  <div class="hero__bg">
+    <img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?w=1920&q=85&auto=format&fit=crop" alt="Chef piping cream onto pastries in a professional kitchen" loading="eager">
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="breadcrumb__sep">›</span><span>Courses</span></nav>
+    <p class="hero__eyebrow" data-reveal="fade-up">Programmes &amp; Workshops</p>
+    <h1 class="hero__title" data-reveal="fade-up" data-delay="100">Every Course, a New World of Flavour</h1>
+    <p class="hero__sub" data-reveal="fade-up" data-delay="200">Three structured programmes plus weekend workshops — designed to match your passion and ambition.</p>
+  </div>
+</section>
+
+<!-- SECTION 2: COURSES — Beginner, Advanced, Pro -->
+<section class="section" id="beginner" aria-labelledby="courses-detail-heading">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow" data-reveal="fade-up">Our Programmes</span>
+      <h2 class="section__title" id="courses-detail-heading" data-reveal="fade-up" data-delay="100">Choose Your Path</h2>
+      <p class="section__subtitle" data-reveal="fade-up" data-delay="200">Whether you're folding your first croissant or refining your pulled sugar technique, there's a programme that fits your level perfectly.</p>
+    </div>
+
+    <div class="grid grid--4" style="gap:2rem;">
+      <!-- Beginner -->
+      <article class="card course-card" data-reveal="fade-up" data-delay="100">
+        <div class="card__image img-zoom">
+          <span class="card__badge">Most Popular</span>
+          <img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=700&q=80&auto=format&fit=crop" alt="Students decorating cupcakes in a beginner baking class" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="course-card__level course-card__level--beginner"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> Beginner</span>
+          <h3 class="card__title"><a href="services.html#beginner">The Essentials Series</a></h3>
+          <p class="card__excerpt">Eight weeks of foundational technique — choux, tarts, éclairs, and classic French biscuits in a hands-on studio.</p>
+          <div class="course-card__details">
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 8 Weeks</span>
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 8 Students Max</span>
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Paris Studio</span>
+            <span class="course-card__price">€680</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Advanced -->
+      <article class="card course-card" id="advanced" data-reveal="fade-up" data-delay="200">
+        <div class="card__image img-zoom">
+          <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=700&q=80&auto=format&fit=crop" alt="Advanced pastry student crafting an elaborate mousse cake" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="course-card__level course-card__level--advanced"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6L12 2z"/><path d="M18 14l.8 3.2L22 18l-3.2.8L18 22l-.8-3.2L14 18l3.2-.8L18 14z"/></svg> Advanced</span>
+          <h3 class="card__title"><a href="services.html#advanced">Haute Pâtisserie</a></h3>
+          <p class="card__excerpt">Twelve weeks of mousse cakes, mirror glazes, pulled and blown sugar, and the art of the Paris showcake.</p>
+          <div class="course-card__details">
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 12 Weeks</span>
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 6 Students Max</span>
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Paris Studio</span>
+            <span class="course-card__price">€1,240</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Professional -->
+      <article class="card course-card" id="professional" data-reveal="fade-up" data-delay="300">
+        <div class="card__image img-zoom">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&q=80&auto=format&fit=crop" alt="Professional pastry chef plating a complex dessert with precision" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="course-card__level course-card__level--pro"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l4 10-4 10-4-10z"/></svg> Professional</span>
+          <h3 class="card__title"><a href="services.html#professional">Chef's Diploma</a></h3>
+          <p class="card__excerpt">A six-month intensive across pâtisserie, chocolate, bread, viennoiserie, sugar arts, and bakery management.</p>
+          <div class="course-card__details">
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 6 Months</span>
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 4 Students Max</span>
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Paris Studio</span>
+            <span class="course-card__price">€3,900</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Weekend Workshops -->
+      <article class="card course-card" data-reveal="fade-up" data-delay="400">
+        <div class="card__image img-zoom">
+          <span class="card__badge">Weekend</span>
+          <img src="https://plus.unsplash.com/premium_photo-1658506697852-99645ed7ce1b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDF8fGJha2VyeSUyMHByb2R1Y3RzfGVufDB8fDB8fHww" alt="Croissant lamination workshop" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="course-card__level course-card__level--beginner"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></svg> Workshops</span>
+          <h3 class="card__title"><a href="services.html#workshops">Weekend Workshops</a></h3>
+          <p class="card__excerpt">Single-day and two-day intensives — croissant lamination, layer cakes, and sourdough for every passion.</p>
+          <div class="course-card__details">
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 1–2 Days</span>
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 10 Students Max</span>
+            <span class="course-card__detail"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Paris Studio</span>
+            <span class="course-card__price">From €220</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: CLASS SCHEDULE -->
+<section class="section section--alt" id="workshops" aria-labelledby="schedule-heading">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow" data-reveal="fade-up">Plan Your Enrolment</span>
+      <h2 class="section__title" id="schedule-heading" data-reveal="fade-up" data-delay="100">Upcoming Class Schedule</h2>
+    </div>
+
+    <div style="overflow-x:auto; border-radius:var(--radius-xl); box-shadow:var(--shadow-card); border:1px solid var(--color-border);" data-reveal="fade-up" data-delay="100">
+      <table class="schedule-table" dir="ltr">
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Start Date</th>
+            <th>Schedule</th>
+            <th>Duration</th>
+            <th>Spots</th>
+            <th>Price</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>The Essentials Series</strong></td>
+            <td>Sept 9, 2025</td>
+            <td>Tue & Thu, 10am–1pm</td>
+            <td>8 Weeks</td>
+            <td>3 of 8 left</td>
+            <td>€680</td>
+            <td><span class="schedule-badge schedule-badge--open">Open</span></td>
+          </tr>
+          <tr>
+            <td><strong>The Essentials Series</strong></td>
+            <td>Oct 7, 2025</td>
+            <td>Mon & Wed, 2pm–5pm</td>
+            <td>8 Weeks</td>
+            <td>7 of 8 left</td>
+            <td>€680</td>
+            <td><span class="schedule-badge schedule-badge--open">Open</span></td>
+          </tr>
+          <tr>
+            <td><strong>Haute Pâtisserie</strong></td>
+            <td>Sept 15, 2025</td>
+            <td>Mon/Wed/Fri, 9am–3pm</td>
+            <td>12 Weeks</td>
+            <td>0 of 6 left</td>
+            <td>€1,240</td>
+            <td><span class="schedule-badge schedule-badge--full">Full</span></td>
+          </tr>
+          <tr>
+            <td><strong>Haute Pâtisserie</strong></td>
+            <td>Jan 12, 2026</td>
+            <td>Mon/Wed/Fri, 9am–3pm</td>
+            <td>12 Weeks</td>
+            <td>6 of 6 left</td>
+            <td>€1,240</td>
+            <td><span class="schedule-badge schedule-badge--soon">Enrolling Soon</span></td>
+          </tr>
+          <tr>
+            <td><strong>Chef's Diploma</strong></td>
+            <td>Oct 1, 2025</td>
+            <td>Full-time, Mon–Fri, 8am–5pm</td>
+            <td>6 Months</td>
+            <td>1 of 4 left</td>
+            <td>€3,900</td>
+            <td><span class="schedule-badge schedule-badge--open">Open</span></td>
+          </tr>
+          <tr>
+            <td><strong>Croissant Masterclass</strong></td>
+            <td>Aug 30, 2025</td>
+            <td>Sat–Sun, 10am–5pm</td>
+            <td>2 Days</td>
+            <td>4 of 10 left</td>
+            <td>€320</td>
+            <td><span class="schedule-badge schedule-badge--open">Open</span></td>
+          </tr>
+          <tr>
+            <td><strong>Layer Cake Workshop</strong></td>
+            <td>Sept 6, 2025</td>
+            <td>Saturday, 10am–6pm</td>
+            <td>1 Day</td>
+            <td>2 of 10 left</td>
+            <td>€220</td>
+            <td><span class="schedule-badge schedule-badge--open">Open</span></td>
+          </tr>
+          <tr>
+            <td><strong>Sourdough Weekend</strong></td>
+            <td>Sept 20, 2025</td>
+            <td>Sat–Sun, 9am–4pm</td>
+            <td>2 Days</td>
+            <td>8 of 10 left</td>
+            <td>€280</td>
+            <td><span class="schedule-badge schedule-badge--open">Open</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-center" style="margin-top:2.5rem;" data-reveal="fade-up">
+      <p style="color:var(--color-text-muted);font-size:var(--text-sm);margin-bottom:1.5rem;">Can't find a date that works? <a href="contact.html" style="color:var(--caramel);">Contact us</a> to enquire about private group bookings or bespoke workshop scheduling.</p>
+      <a href="contact.html" class="btn btn--primary">Reserve Your Spot</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: PRICING CARDS -->
+<section class="section" aria-labelledby="pricing-heading">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow" data-reveal="fade-up">Investment</span>
+      <h2 class="section__title" id="pricing-heading" data-reveal="fade-up" data-delay="100">Simple, Transparent Pricing</h2>
+      <p class="section__subtitle" data-reveal="fade-up" data-delay="200">All-inclusive tuition — ingredients, equipment, recipe booklets, and certificates included in every programme.</p>
+    </div>
+    <div class="grid grid--3" style="max-width:960px; margin:0 auto;">
+      <div class="pricing-card" data-reveal="fade-up" data-delay="100">
+        <p class="pricing-card__tier">Beginner</p>
+        <p class="pricing-card__price">€680</p>
+        <p class="pricing-card__period">8-week programme</p>
+        <ul class="pricing-card__features">
+          <li class="pricing-card__feature">16 hands-on sessions</li>
+          <li class="pricing-card__feature">All ingredients & equipment</li>
+          <li class="pricing-card__feature">Recipe booklet (80 pages)</li>
+          <li class="pricing-card__feature">Certificate of completion</li>
+          <li class="pricing-card__feature">Max 8 students</li>
+        </ul>
+        <a href="contact.html" class="btn btn--secondary-dark" style="width:100%;justify-content:center;">Apply Now</a>
+      </div>
+
+      <div class="pricing-card pricing-card--featured" data-reveal="fade-up" data-delay="200">
+        <div class="pricing-card__featured-tag">Most Enrolled</div>
+        <p class="pricing-card__tier">Advanced</p>
+        <p class="pricing-card__price">€1,240</p>
+        <p class="pricing-card__period">12-week programme</p>
+        <ul class="pricing-card__features">
+          <li class="pricing-card__feature">36 hands-on sessions</li>
+          <li class="pricing-card__feature">All ingredients & equipment</li>
+          <li class="pricing-card__feature">Professional recipe portfolio</li>
+          <li class="pricing-card__feature">Guest chef masterclasses</li>
+          <li class="pricing-card__feature">Max 6 students — highly personal</li>
+        </ul>
+        <a href="contact.html" class="btn btn--secondary-dark" style="width:100%;justify-content:center;">Apply Now</a>
+      </div>
+
+      <div class="pricing-card" data-reveal="fade-up" data-delay="300">
+        <p class="pricing-card__tier">Professional</p>
+        <p class="pricing-card__price">€3,900</p>
+        <p class="pricing-card__period">6-month diploma</p>
+        <ul class="pricing-card__features">
+          <li class="pricing-card__feature">Full-time immersive programme</li>
+          <li class="pricing-card__feature">City & Guilds accreditation</li>
+          <li class="pricing-card__feature">Industry placements</li>
+          <li class="pricing-card__feature">Career placement support</li>
+          <li class="pricing-card__feature">Max 4 students — elite access</li>
+        </ul>
+        <a href="contact.html" class="btn btn--secondary-dark" style="width:100%;justify-content:center;">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: WHAT STUDENTS MAKE (Workshop specific) -->
+<section class="section section--alt" aria-labelledby="workshops-detail-heading">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow" data-reveal="fade-up">Weekend Workshops</span>
+      <h2 class="section__title" id="workshops-detail-heading" data-reveal="fade-up" data-delay="100">Single-Day Immersions</h2>
+      <p class="section__subtitle" data-reveal="fade-up" data-delay="200">No commitment needed — join a single workshop and leave with skills, recipes, and a box of your own creations.</p>
+    </div>
+    <div class="grid grid--4">
+      <article class="card" data-reveal="fade-up" data-delay="100">
+        <div class="card__image img-zoom">
+          <img src="https://images.unsplash.com/photo-1639098620661-3d47712d8a2a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDd8fGJha2VyeSUyMHByb2R1Y3RzfGVufDB8fDB8fHww" alt="Sourdough loaf cooling on a wooden board" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="card__tag">Bread</span>
+          <h3 class="card__title" style="font-size:var(--text-xl);">Sourdough Weekend</h3>
+          <p class="card__excerpt">From starter maintenance to shaping and scoring — bake your first wild-yeast loaf in two days.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--color-border);">
+            <span style="font-family:var(--font-display);font-size:var(--text-2xl);font-style:italic;color:var(--caramel);">€280</span>
+            <a href="contact.html" class="btn btn--primary btn--sm">Book</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-reveal="fade-up" data-delay="200">
+        <div class="card__image img-zoom">
+          <img src="https://images.unsplash.com/photo-1506459225024-1428097a7e18?w=500&q=80&auto=format&fit=crop" alt="French macaron tower in pink and gold colors" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="card__tag">Confectionery</span>
+          <h3 class="card__title" style="font-size:var(--text-xl);">Macaron Masterclass</h3>
+          <p class="card__excerpt">Demystify the macaron — Italian meringue method, flavour ganaches, and flawless shells.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--color-border);">
+            <span style="font-family:var(--font-display);font-size:var(--text-2xl);font-style:italic;color:var(--caramel);">€195</span>
+            <a href="contact.html" class="btn btn--primary btn--sm">Book</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-reveal="fade-up" data-delay="300">
+        <div class="card__image img-zoom">
+          <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=500&q=80&auto=format&fit=crop" alt="Chocolate truffles dusted with cocoa powder" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="card__tag">Chocolate</span>
+          <h3 class="card__title" style="font-size:var(--text-xl);">Bean-to-Bar Chocolate</h3>
+          <p class="card__excerpt">Tempering, moulding, and ganache work with Valrhona origins. Leave with a complete chocolate box.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--color-border);">
+            <span style="font-family:var(--font-display);font-size:var(--text-2xl);font-style:italic;color:var(--caramel);">€240</span>
+            <a href="contact.html" class="btn btn--primary btn--sm">Book</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-reveal="fade-up" data-delay="400">
+        <div class="card__image img-zoom">
+          <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=500&q=80&auto=format&fit=crop" alt="Vanilla cream puffs with caramel drizzle" loading="lazy">
+        </div>
+        <div class="card__body">
+          <span class="card__tag">Pastry</span>
+          <h3 class="card__title" style="font-size:var(--text-xl);">Choux & Éclairs</h3>
+          <p class="card__excerpt">Perfect choux pastry, craquelin toppers, and six unique éclair fillings from classic to avant-garde.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--color-border);">
+            <span style="font-family:var(--font-display);font-size:var(--text-2xl);font-style:italic;color:var(--caramel);">€185</span>
+            <a href="contact.html" class="btn btn--primary btn--sm">Book</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: FAQ -->
+<section class="section" aria-labelledby="faq-services-heading">
+  <div class="container container--md">
+    <div class="section__header">
+      <span class="section__eyebrow" data-reveal="fade-up">Questions & Answers</span>
+      <h2 class="section__title" id="faq-services-heading" data-reveal="fade-up" data-delay="100">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-list" data-reveal="fade-up" data-delay="100">
+      <div class="faq-item">
+        <button class="faq-question">Do I need prior baking experience? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer__inner">No prior experience is needed for The Essentials Series or our Weekend Workshops. For Haute Pâtisserie, we ask that you've completed a beginner programme (ours or elsewhere) or have demonstrable home baking experience. The Chef's Diploma requires a formal application and skills assessment.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What should I bring to class? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer__inner">Just yourself and comfortable closed-toe shoes. We provide all aprons, tools, ingredients, and equipment. If you have a favourite whisk or spatula you love working with, you're welcome to bring it!</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I take classes if I have dietary restrictions? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer__inner">We accommodate most dietary needs with advance notice. Please contact us before enrolling and we'll discuss how best to adapt your experience. Please note that our studio works with gluten, dairy, tree nuts, and eggs daily.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What is your cancellation and refund policy? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer__inner">Cancellations made more than 14 days before the course start date receive a full refund minus a €30 administration fee. Cancellations within 7–14 days receive a 50% refund. Cancellations within 7 days of the course start are non-refundable but we will happily transfer your place to a future date (subject to availability, once per booking).</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Are gift vouchers available? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer__inner">Yes! Gift vouchers are available for any denomination, from a single workshop to our full diploma. They make a truly unique and memorable gift. Visit our contact page or email us to purchase and we'll send a beautifully printed voucher via post or PDF.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Is the studio accessible for students with mobility needs? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer__inner">Our studio is fully wheelchair accessible with step-free entry, accessible restrooms, and height-adjustable worktops. Please let us know your needs when booking so we can ensure everything is prepared for your arrival.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a href="index.html" class="footer__logo" aria-label="La Maison Pâtisserie Home">
+          <img src="assets/logo.svg" class="footer__logo-icon" alt="" aria-hidden="true" width="44" height="44">
+          <span class="footer__logo-text">La Maison</span>
+        </a>
+        <p class="footer__tagline">Pâtisserie · Academy · Paris</p>
+        <p class="footer__desc">A sanctuary for the art of fine baking, nestled in the heart of Paris's 8th arrondissement since 2009.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-link" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="Pinterest"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2.1 0-3l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.8 0 3.2-1.9 3.2-4.7 0-2.4-1.7-4.1-4.2-4.1-2.9 0-4.6 2.2-4.6 4.4 0 .9.3 1.8.8 2.3a.3.3 0 0 1 .1.3l-.3 1.1c0 .2-.1.2-.3.1-1.1-.5-1.8-2.2-1.8-3.5 0-2.9 2.1-5.5 6-5.5 3.1 0 5.6 2.2 5.6 5.2 0 3.1-2 5.6-4.7 5.6-.9 0-1.8-.5-2.1-1l-.6 2.1c-.2.8-.7 1.7-1.1 2.4A10 10 0 1 0 12 2z"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zM17.083 19.77h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__col-title">Learn</p>
+        <ul class="footer__links">
+          <li><a href="services.html#beginner" class="footer__link">Beginner Baking</a></li>
+          <li><a href="services.html#advanced" class="footer__link">Haute Pâtisserie</a></li>
+          <li><a href="services.html#professional" class="footer__link">Chef's Diploma</a></li>
+          <li><a href="services.html#workshops" class="footer__link">Weekend Workshops</a></li>
+          <li><a href="contact.html" class="footer__link">Gift Vouchers</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Studio</p>
+        <ul class="footer__links">
+          <li><a href="index.html" class="footer__link">Home</a></li>
+          <li><a href="home2.html" class="footer__link">Home 2</a></li>
+          <li><a href="about.html" class="footer__link">About</a></li>
+          <li><a href="services.html" class="footer__link">Courses</a></li>
+          <li><a href="blog.html" class="footer__link">Journal</a></li>
+          <li><a href="contact.html" class="footer__link">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Newsletter</p>
+        <p style="font-size:var(--text-sm); color:rgba(246,232,210,0.6); margin-bottom:1rem; line-height:1.7;">Weekly recipes and studio news, delivered to your inbox.</p>
+        <div class="footer__newsletter-form">
+          <input type="email" class="footer__newsletter-input" placeholder="your@email.com" aria-label="Newsletter email">
+          <button class="btn btn--primary btn--sm" style="width:100%;">Subscribe <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 La Maison Pâtisserie. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="privacy-policy.html" class="footer__bottom-link">Privacy Policy</a>
+        <a href="terms.html" class="footer__bottom-link">Terms & Conditions</a>
+        <a href="sitemap.html" class="footer__bottom-link">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<script src="js/app.js"></script>
+<script src="js/scroll-reveal.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>

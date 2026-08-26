@@ -1,0 +1,119 @@
+/* ============================================================
+   RTL.CSS — Right-to-Left Layout Overrides
+   ============================================================ */
+
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Navbar — flex rows already auto-reverse with dir="rtl";
+   adding row-reverse here would double-reverse and look unchanged. */
+[dir="rtl"] .navbar__mobile { transform: translateX(-100%); }
+[dir="rtl"] .navbar__mobile.open { transform: translateX(0); }
+
+/* Dropdown positioning */
+[dir="rtl"] .navbar__dropdown {
+  left: auto;
+  right: 50%;
+  transform: translateX(50%) translateY(8px);
+}
+[dir="rtl"] .navbar__item:hover .navbar__dropdown {
+  transform: translateX(50%) translateY(0);
+}
+
+/* Footer */
+[dir="rtl"] .footer__top { direction: rtl; }
+[dir="rtl"] .footer__links { align-items: flex-end; }
+[dir="rtl"] .footer__link:hover { padding-left: 0; padding-right: var(--space-2); }
+[dir="rtl"] .footer__bottom { flex-direction: row-reverse; }
+
+/* Cards */
+[dir="rtl"] .card__badge { left: auto; right: var(--space-4); }
+[dir="rtl"] .card__meta  { flex-direction: row-reverse; }
+
+/* Info Card */
+[dir="rtl"] .info-card:hover { transform: translateX(-4px); }
+
+/* Buttons */
+[dir="rtl"] .btn--ghost::after { content: '←'; margin-left: 0; margin-right: var(--space-2); }
+[dir="rtl"] .btn--ghost:hover::after { transform: translateX(-4px); }
+
+/* Slider */
+[dir="rtl"] .slider__arrow--prev { left: auto; right: var(--space-8); }
+[dir="rtl"] .slider__arrow--next { right: auto; left: var(--space-8); }
+[dir="rtl"] .slider__count      { right: auto; left: var(--space-8); }
+
+/* Section Eyebrow */
+[dir="rtl"] .section__eyebrow { flex-direction: row-reverse; }
+
+/* Dropdown link hover indent */
+[dir="rtl"] .navbar__dropdown-link:hover {
+  padding-left: var(--space-4);
+  padding-right: var(--space-5);
+}
+
+/* Form */
+[dir="rtl"] .form-select {
+  background-position: left var(--space-4) center;
+  padding-right: var(--space-5);
+  padding-left: calc(var(--space-4) + 20px);
+}
+
+/* Policy & Sitemap */
+[dir="rtl"] .policy-content ul { padding-left: 0; padding-right: var(--space-8); }
+[dir="rtl"] .sitemap-branch { border-left: none; border-right: 2px solid var(--color-border); padding-left: 0; padding-right: var(--space-6); }
+[dir="rtl"] .sitemap-branch::before { left: auto; right: -1px; }
+
+/* Breadcrumb */
+[dir="rtl"] .breadcrumb { flex-direction: row-reverse; }
+
+/* Comment */
+[dir="rtl"] .comment-card { flex-direction: row-reverse; }
+
+/* FAQ Icon */
+[dir="rtl"] .faq-question { flex-direction: row-reverse; }
+
+/* Pricing features */
+[dir="rtl"] .pricing-card__feature { flex-direction: row-reverse; }
+[dir="rtl"] .pricing-card__features { align-items: flex-end; }
+
+/* Tag filter */
+[dir="rtl"] .tag-filter { flex-direction: row-reverse; justify-content: flex-end; }
+
+/* Footer Newsletter */
+[dir="rtl"] .footer__newsletter-input { text-align: right; }
+
+/* Split Layout */
+[dir="rtl"] .split { direction: ltr; }
+[dir="rtl"] .split > *:first-child { order: 2; }
+[dir="rtl"] .split > *:last-child  { order: 1; }
+
+/* Article body */
+[dir="rtl"] .article-body blockquote {
+  border-left: none;
+  border-right: 3px solid var(--caramel);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+[dir="rtl"] .article-body ul,
+[dir="rtl"] .article-body ol,
+[dir="rtl"] .article-body p { text-align: right; }
+
+/* Back to Top */
+[dir="rtl"] #back-to-top { right: auto; left: var(--space-8); }
+
+/* Toast */
+[dir="rtl"] .toast {
+  right: auto;
+  left: var(--space-8);
+  border-left: 1px solid var(--color-border);
+  border-right: 4px solid var(--caramel);
+  transform: translateX(-140%);
+}
+[dir="rtl"] .toast.show { transform: translateX(0); }
+
+/* Divider */
+[dir="rtl"] .divider--left { margin-right: 0; margin-left: auto; }
+
+/* Scroll progress stays LTR */
+[dir="rtl"] #scroll-progress { left: 0; right: auto; }
