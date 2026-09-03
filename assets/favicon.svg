@@ -1,16 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#2F211B"/>
-  <rect width="32" height="32" rx="8" fill="url(#g)"/>
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#56382C"/>
-      <stop offset="1" stop-color="#17120F"/>
-    </linearGradient>
-  </defs>
-  <g transform="translate(16 13.5) scale(0.5)">
-    <path d="M-14.5 -6.5 Q-13 -13 -6 -13 Q0 -11 6 -13 Q13 -13 14.5 -6.5 Q14 -1.5 0 -1.5 Q-14 -1.5 -14.5 -6.5 Z" fill="#B7653B"/>
-    <rect x="-15" y="-1.5" width="30" height="3.4" rx="1.7" fill="#EFE4D3"/>
-    <path d="M-15 2.1 L15 2.1 L14 7 Q9 10 0 10 Q-9 10 -14 7 Z" fill="#E8A76D"/>
-  </g>
-  <text x="16" y="29" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="8.5" letter-spacing="1.6" fill="#FBF7EE">LM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+  <rect width="32" height="32" rx="8" fill="#17120F"/>
+  <rect x="0.4" y="0.4" width="31.2" height="31.2" rx="7.6" fill="none" stroke="#D4B07A" stroke-width="1"/>
+  <text x="16" y="19.4" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="300" font-size="10.5" letter-spacing="1.4" fill="#FFFBF0">LM</text>
+  <line x1="12" y1="23.1" x2="20" y2="23.1" stroke="#D4B07A" stroke-width="0.55" stroke-linecap="round"/>
 </svg>

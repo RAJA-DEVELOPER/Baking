@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <rect width="64" height="64" rx="16" fill="#16100E"/>
+  <rect width="64" height="64" rx="16" fill="none" stroke="#FFFCF5" stroke-opacity="0.16" stroke-width="0.9"/>
+  <g transform="translate(32 27.5)" stroke-linecap="round">
+    <path d="M-12.5 -6 Q-11.5 -10.5 -5 -10 Q0 -8.5 5 -10 Q11.5 -10.5 12.5 -6" fill="none" stroke="#EFE4D3" stroke-width="1.35" opacity="0.95"/>
+    <line x1="-12.5" y1="-1.1" x2="12.5" y2="-1.1" stroke="#C59B61" stroke-width="1.55" opacity="0.95"/>
+    <line x1="-12.2" y1="1.15" x2="12.2" y2="1.15" stroke="#EFE4D3" stroke-opacity="0.22" stroke-width="0.6"/>
+    <path d="M-12.5 2.2 L12.5 2.2 L11.6 5.8 Q7.4 8.6 0 8.6 Q-7.4 8.6 -11.6 5.8 Z" fill="none" stroke="#EFE4D3" stroke-width="1.35" opacity="0.95"/>
+  </g>
+  <circle cx="32" cy="44.4" r="0.7" fill="#C59B61"/>
+  <text x="32" y="53.6" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-style="italic" font-weight="300" font-size="12.2" letter-spacing="3.8" fill="#FFFDF7">LM</text>
+</svg>

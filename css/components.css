@@ -713,7 +713,7 @@
   line-height: var(--lh-loose);
 }
 
-/* Testimonial Card */
+/* Testimonial Card — equal height, bottom-aligned author */
 .testimonial-card {
   background: var(--color-bg-card);
   border-radius: var(--radius-xl);
@@ -721,6 +721,10 @@
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-card);
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 320px;
 }
 
 .testimonial-card::before {
@@ -754,12 +758,16 @@
   margin-bottom: var(--space-6);
   position: relative;
   z-index: 1;
+  flex: 1;
 }
 
 .testimonial-card__author {
   display: flex;
   align-items: center;
   gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
 }
 
 .testimonial-card__avatar {
@@ -1169,11 +1177,27 @@
   align-items: center;
   gap: var(--space-3);
   text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .footer__logo-text {
   font-family: var(--font-display);
   font-size: var(--text-4xl);
+  color: inherit;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.footer__logo:hover {
+  color: var(--peach);
+}
+
+.footer__logo:hover .footer__logo-text {
+  color: var(--peach);
+}
+
+.footer__logo:focus-visible {
+  color: var(--peach);
+  outline-color: var(--peach);
 }
 
 .footer__logo-icon {
@@ -1690,12 +1714,14 @@
   border: 2px solid rgba(246,232,210,0.06);
 }
 
-/* Tag Filter */
+/* Tag Filter — centered under centered heading for Journal */
 .tag-filter {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-bottom: var(--space-8);
+  justify-content: center;
+  max-width: 860px;
+  margin: 0 auto var(--space-8);
 }
 
 .tag-btn {
@@ -2968,6 +2994,25 @@ body::before {
 .cta-banner__deco {
   color: var(--peach);
   margin-bottom: var(--space-4);
+}
+
+/* CTA banner — Enquire Today button: clean white outline for visibility on dark banner in Light Mode */
+.cta-banner .btn--primary {
+  background: transparent;
+  color: var(--porcelain);
+  border-color: var(--porcelain);
+  box-shadow: none;
+}
+
+.cta-banner .btn--primary:hover {
+  background: var(--porcelain);
+  color: var(--blueprint);
+  border-color: var(--porcelain);
+  box-shadow: 0 8px 24px rgba(255,253,248,0.18);
+}
+
+.cta-banner .btn--primary:focus-visible {
+  outline-color: var(--porcelain);
 }
 
 .footer {
