@@ -60,7 +60,7 @@
     .workshop-card__info {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      padding: 2rem;
+      padding: 1.4rem 1.25rem;
       background: linear-gradient(0deg, rgba(59,37,32,.96) 0%, rgba(59,37,32,.90) 40%, rgba(59,37,32,.72) 100%);
       color: var(--porcelain);
       text-shadow: 0 1px 12px rgba(23,18,15,0.55);
@@ -75,11 +75,11 @@
     }
     .workshop-card__title {
       font-family: var(--font-display);
-      font-size: var(--text-2xl);
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
       font-style: italic;
       line-height: 1.2;
       color: var(--porcelain);
-      margin-bottom: .5rem;
+      margin-bottom: .4rem;
     }
     .workshop-card__duration {
       font-size: var(--text-xs);
@@ -130,6 +130,30 @@
     .grid--3 > .card .card__meta {
       margin-top: auto;
       justify-content: space-between;
+    }
+    /* ── Compact, uniform cards on tablets (fixes 768px layout) ── */
+    @media (max-width: 768px) {
+      .grid--3 { grid-template-columns: repeat(3, 1fr); gap: .875rem; }
+      .workshop-card { border-radius: var(--radius-lg); }
+      .workshop-card__info { padding: .85rem .75rem; }
+      .workshop-card__tag { font-size: .6rem; letter-spacing: .1em; margin-bottom: .2rem; }
+      .workshop-card__title { font-size: .95rem; margin-bottom: .2rem; }
+      .workshop-card__duration { font-size: .64rem; }
+      .card { border-radius: var(--radius-lg); }
+      .card__image { aspect-ratio: 16/10; }
+      .card__body { padding: .9rem .85rem 1rem; }
+      .card__tag { font-size: .6rem; margin-bottom: .35rem; }
+      .card__title { font-size: .98rem; margin-bottom: .35rem; }
+      .card__excerpt { font-size: .76rem; line-height: 1.5; margin-bottom: .7rem; }
+      .card__meta { gap: .5rem; padding-top: .65rem; font-size: .64rem; flex-wrap: wrap; }
+    }
+    @media (max-width: 560px) {
+      .grid--3 { grid-template-columns: 1fr; }
+      .workshop-card { aspect-ratio: 4/3; }
+      .workshop-card__info { padding: 1.1rem 1rem; }
+      .workshop-card__title { font-size: 1.15rem; }
+      .card__title { font-size: 1.1rem; }
+      .card__excerpt { font-size: .82rem; }
     }
   </style>
 </head>
