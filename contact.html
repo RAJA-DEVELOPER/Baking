@@ -45,7 +45,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
-      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+      margin-bottom: 0;
     }
     .contact-strip-item {
       display: flex;
@@ -99,7 +99,7 @@
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 380px;
-      gap: clamp(2rem, 4vw, 4rem);
+      gap: 1.5rem;
       align-items: start;
     }
 
@@ -469,7 +469,7 @@
 
     /* ===== Map ===== */
     .map-section {
-      padding: clamp(2.5rem, 5vw, 5rem) 0;
+      padding-block: calc(var(--section-pad) * 0.5);
     }
     .map-wrap {
       position: relative;
@@ -558,7 +558,7 @@
       z-index: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 4vw, 4rem);
+      gap: 1.5rem;
       align-items: center;
     }
     .voucher-inner > * { min-width: 0; }
@@ -679,13 +679,15 @@
 
     /* ===== FAQ ===== */
     .contact-faq {
-      padding: clamp(2.5rem, 5vw, 5rem) 0;
+      padding-block: calc(var(--section-pad) * 0.5);
     }
     .faq-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 1rem;
-      align-items: start;
+      max-width: 860px;
+      margin-inline: auto;
+      align-items: stretch;
     }
     .faq-item {
       background: var(--color-bg-card);
@@ -1145,7 +1147,7 @@
 
 
 <!-- QUICK CONTACT STRIP -->
-<section class="section" style="padding-top:clamp(2.5rem,4vw,4rem);padding-bottom:0;" aria-label="Quick contact information">
+<section class="section" style="padding-block:var(--section-pad);padding-bottom:calc(var(--section-pad) * 0.5);" aria-label="Quick contact information">
   <div class="container">
     <div class="contact-strip">
       <a href="tel:+33142650890" class="contact-strip-item" id="contact-phone-link">
@@ -1421,7 +1423,7 @@
 <!-- MAP -->
 <section class="map-section" aria-label="Studio location map">
   <div class="container">
-    <div class="section__header">
+    <div class="section__header text-center">
       <span class="section__eyebrow">Paris, 8th Arrondissement</span>
       <h2 class="section__title">Visit <em>Our Studio</em></h2>
     </div>
@@ -1494,7 +1496,7 @@
 <!-- FAQ -->
 <section class="contact-faq" aria-label="Frequently asked questions">
   <div class="container">
-    <div class="section__header">
+    <div class="section__header text-center">
       <span class="section__eyebrow">Common Questions</span>
       <h2 class="section__title">Frequently <em>Asked</em></h2>
     </div>
@@ -1565,7 +1567,7 @@
 </section>
 
 <!-- CTA BANNER -->
-<section class="section" style="padding-bottom:clamp(4rem,8vw,7rem);" aria-label="Call to action">
+<section class="section" style="padding-block:var(--section-pad);" aria-label="Call to action">
   <div class="container">
     <div class="cta-banner reveal-on-scroll" data-reveal="fade">
       <div class="cta-banner__deco" aria-hidden="true">&#10022;</div>

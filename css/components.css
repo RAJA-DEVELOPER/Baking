@@ -2257,9 +2257,10 @@ body::before {
 }
 
 .section__header {
-  text-align: left;
+  text-align: center;
   max-width: 920px;
-  margin-inline: 0;
+  margin-inline: auto;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .section__eyebrow,
@@ -2284,23 +2285,41 @@ body::before {
 }
 
 .section__subtitle {
-  margin-inline: 0;
+  margin-inline: auto;
   color: var(--color-text-secondary);
+  text-align: center;
+  max-width: 56ch;
 }
 
 .text-center .section__subtitle,
 .section__header.text-center,
 .text-center.section__header {
   margin-inline: auto;
+  text-align: center;
 }
 
-.text-center .section__eyebrow,
-.section__header .section__eyebrow {
+/* Default: all section eyebrows centered — fulfils "all pages heading center" */
+.section__header .section__eyebrow,
+.text-center .section__eyebrow {
   justify-content: center;
 }
 
-.section__header:not(.text-center) .section__eyebrow {
+/* Opt-in left alignment when explicitly needed */
+.section__header.text-left,
+.text-left.section__header {
+  text-align: left;
+  margin-inline: 0;
+}
+
+.section__header.text-left .section__eyebrow,
+.text-left .section__eyebrow {
   justify-content: flex-start;
+}
+
+.section__header.text-left .section__subtitle,
+.text-left .section__subtitle {
+  margin-inline: 0;
+  text-align: left;
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -3094,8 +3113,9 @@ body::before {
 
 @media (max-width: 768px) {
   .section__header,
-  .section__subtitle {
-    text-align: left;
+  .section__header .section__subtitle {
+    text-align: center;
+    margin-inline: auto;
   }
 
   .hero__title,
